@@ -12,11 +12,12 @@ export default defineConfig({
       registerType: "autoUpdate",
 
       manifest: {
-        name: "Mi aplicación",
-        short_name: "Mi App",
-        description: "Aplicación web offline",
-        theme_color: "#18181b",
-        background_color: "#18181b",
+        name: "Resucitó Cantos",
+        short_name: "Resucitó",
+        description:
+          "Aplicación web para visualizar los cantos del camino neocatecumenal",
+        theme_color: "#E7000B",
+        background_color: "#ffffff",
         display: "standalone",
         start_url: "/",
         icons: [
