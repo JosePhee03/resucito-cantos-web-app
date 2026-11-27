@@ -1,4 +1,4 @@
-import { NotFound, SongCreate, SongDetail, SongList } from "./view";
+import { NotFound, SongCreate, SongDetail, SongList } from "./views";
 
 export const routes = {
   "/": SongList,
