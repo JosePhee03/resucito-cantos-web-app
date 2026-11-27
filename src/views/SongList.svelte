@@ -1,13 +1,18 @@
 <script>
   import { link, router } from "svelte-spa-router";
-
-  import { songListViewModel as vm } from "../di/container";
+  import { songRepository } from "../di/container";
+  import { SongListViewModel } from "../viewmodels";
 
   import goPrevious from "../assets/icons/go-previous.svg";
   import goNext from "../assets/icons/go-next.svg";
 
+  const vm = new SongListViewModel(songRepository);
+
   let page = $derived(
-    Number(new URLSearchParams(router.querystring).get("page") ?? 1),
+    Math.max(
+      Number(new URLSearchParams(router.querystring).get("page")) || 1,
+      1,
+    ),
   );
 
   $effect(() => {
@@ -18,7 +23,7 @@
 <section>
   {#each vm.songs as song}
     <article>
-      <a href={`/songs/${song.id}`} use:link>{song.page}. {song.title}</a>
+      <a href={`/s/${song.id}`} use:link>{song.page}. {song.title}</a>
       <p>{song.subtitle}</p>
     </article>
   {/each}
