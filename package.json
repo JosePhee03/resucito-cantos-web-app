@@ -16,8 +16,6 @@
   },
   "dependencies": {
     "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
-    "@tailwindcss/vite": "^4.3.5",
-    "svelte-spa-router": "^5.1.1",
-    "tailwindcss": "^4.3.5"
+    "svelte-spa-router": "^5.1.1"
   }
 }
