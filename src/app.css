@@ -1,1 +1,299 @@
-@import "tailwindcss";
+/**
+ * Restart CSS v.1.3 by Simon Padbury | MIT Licence
+ * https://github.com/SimonPadbury/restart-css/
+ */
+
+/* Variables */
+
+:root {
+  --bg-primary: Canvas;
+  --bg-secondary: color-mix(in srgb, Canvas 94%, CanvasText);
+
+  --ff-sans: "Libre Frankin", ui-sans-serif, sans-serif;
+  --ff-serif: ui-serif, serif;
+  --ff-mono: ui-monospace, monospace;
+  --ff: var(--ff-sans);
+  --lh: calc(1em + 0.5rem);
+  --h1: 2.5em;
+  --h2: 1.875em;
+  --h3: 1.5em;
+  --h4: 1.25em;
+  --h5: 1.125em;
+  --h6: 1em;
+  --fineline: 1px solid oklch(from ButtonBorder l c h / .2);
+  --h-input: 2.5rem;
+  --r-input: 0.25rem;
+  --bg-code: oklch(from CanvasText l c h / .05);
+  --t-input: FieldText;
+  --bg-input: Field;
+  --t-button: ButtonText;
+  --bg-button: ButtonFace;
+}
+
+/* Reset */
+
+html {
+  box-sizing: border-box;
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--ff);
+  font-size: 100%;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: var(--lh);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+iframe {
+  border: 0;
+}
+
+summary {
+  cursor: pointer;
+}
+
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* Accessibility */
+
+:focus-visible {
+  box-shadow: 0 0 0 2px Canvas;
+  outline: 2px solid CanvasText;
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  -webkit-clip-path: inset(50%);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ol,
+ul,
+dl,
+pre,
+table,
+fieldset,
+figure,
+figcaption,
+blockquote {
+  margin-block: 0 1rem;
+  line-height: var(--lh);
+}
+
+h1 {
+  font-size: var(--h1);
+}
+
+h2 {
+  font-size: var(--h2);
+}
+
+h3 {
+  font-size: var(--h3);
+}
+
+h4 {
+  font-size: var(--h4);
+}
+
+h5 {
+  font-size: var(--h5);
+}
+
+h6 {
+  font-size: var(--h6);
+}
+
+ol ol {
+  list-style-type: lower-alpha;
+}
+
+ol ol ol {
+  list-style-type: lower-roman;
+}
+
+li ol,
+li ul {
+  margin-bottom: 0;
+}
+
+hr {
+  width: 100%;
+  border: 0;
+  border-top: var(--fineline);
+  height: 0;
+  margin-block: var(--lh);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--ff-mono);
+  font-style: normal;
+  font-weight: normal;
+}
+
+code {
+  display: inline-block;
+  padding-inline: .25em;
+  color: var(--t-code);
+  background-color: var(--bg-code);
+}
+
+pre {
+  font-style: normal;
+  font-weight: normal;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+pre code {
+  display: block;
+  padding: 1em;
+  overflow-x: auto;
+  background-color: var(--bg-code);
+}
+
+/* Forms */
+
+fieldset {
+  border: var(--fineline);
+}
+
+fieldset,
+label,
+legend {
+  font-family: var(--ff-sans);
+}
+
+::placeholder {
+  color: var(--t-input);
+  opacity: .8;
+}
+
+input,
+select,
+textarea {
+  outline: 0 none;
+  min-height: var(--h-input);
+  border: var(--fineline);
+  border-radius: var(--r-input);
+  padding: 0.5em;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: start;
+  color: var(--t-input);
+  background-color: var(--bg-input);
+}
+
+select:not([multiple]) {
+  height: var(--h-input);
+}
+
+[type="color"] {
+  width: var(--h-input);
+  height: var(--h-input);
+  padding: .25em;
+}
+
+[type="checkbox"],
+[type="radio"] {
+  display: inline-block;
+  height: 1em;
+  min-height: unset;
+  width: 1em;
+}
+
+[type=search] {
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+:disabled:hover {
+  cursor: not-allowed;
+}
+
+textarea:not([rows]) {
+  min-height: 6em;
+}
+
+input:is([type="button"], [type="submit"], [type="reset"]),
+button,
+.btn {
+  display: inline-flex;
+  height: var(--h-input);
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.5em;
+  border: var(--fineline);
+  border-radius: var(--r-input);
+  font-family: var(--ff-sans);
+  font-size: inherit;
+  color: var(--t-button);
+  background-color: var(--bg-button);
+}
+
+input[type="file"]::file-selector-button {
+  border: var(--fineline);
+  border-radius: var(--r-input);
+  color: var(--t-button);
+  background-color: var(--bg-button);
+}
+
+/* Table */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: var(--fineline);
+}
+
+figcaption,
+caption,
+th,
+td {
+  padding: 0.5em;
+}
