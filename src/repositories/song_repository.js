@@ -40,10 +40,8 @@ export default class SongRepository {
       [id],
     );
 
-    console.log("Song by id:", { row });
-
     if (row == null) {
-      throw new Error("No se encontro el canto.");
+      return null;
     }
 
     return new Song(row);
