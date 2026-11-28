@@ -41,23 +41,15 @@ export class SongListViewModel {
     return { page };
   }
 
+  lastPage() {
+    return Math.ceil(this.total / this.size);
+  }
+
   isFistPage() {
     return this.page <= 1;
   }
 
   isLastPage() {
-    return this.page * this.size >= this.total;
-  }
-
-  async nextPage() {
-    if (this.isFistPage()) {
-      this.loadSongs(this.page + 1);
-    }
-  }
-
-  async previousPage() {
-    if (this.isLastPage()) {
-      this.loadSongs(this.page - 1);
-    }
+    return this.page === this.lastPage();
   }
 }

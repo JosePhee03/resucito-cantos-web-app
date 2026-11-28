@@ -24,7 +24,6 @@
   {/each}
 
   <footer>
-    <span>{vm.total} cantos</span>
     <nav class="pagination">
       <a
         href={`/?page=${vm.page - 1}`}
@@ -37,7 +36,7 @@
       >
         <img src={goPrevious} alt="Página anterior" />
       </a>
-      <span>{vm.page}</span>
+      <span>{vm.page} / {vm.lastPage()}</span>
       <a
         href={`/?page=${vm.page + 1}`}
         aria-disabled={vm.isLastPage()}
@@ -47,9 +46,11 @@
           if (vm.isLastPage()) event.preventDefault();
         }}
       >
-        <img src={goNext} alt="Siguiente página" />
+        <img src={goNext} alt="Siguiente página" width="48" height="48" />
       </a>
     </nav>
+
+    <span>{vm.total} cantos</span>
   </footer>
 </section>
 
@@ -70,18 +71,41 @@
 
   footer {
     display: flex;
+    flex-direction: column;
     align-items: center;
   }
 
   .pagination {
+    width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1rem;
-    margin-left: auto;
   }
 
-  .pagination > a {
-    width: 2rem;
-    height: 2rem;
+  .pagination span {
+    text-align: center;
+  }
+
+  .pagination img {
+    height: 3rem;
+    width: 3rem;
+  }
+
+  @media (min-width: 640px) {
+    footer {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+
+    .pagination {
+      width: auto;
+      justify-content: stretch;
+    }
+
+    .pagination img {
+      height: 2rem;
+      width: 2rem;
+    }
   }
 </style>
