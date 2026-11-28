@@ -17,7 +17,9 @@ export class SongListViewModel {
     this.#repository = repository;
   }
 
-  async loadSongs(page = 1) {
+  async loadSongs(querystring = "") {
+    const { page } = this.#parseQueries(querystring);
+
     this.loading = true;
     this.page = page;
     try {
@@ -31,6 +33,12 @@ export class SongListViewModel {
     } finally {
       this.loading = false;
     }
+  }
+
+  #parseQueries(querystring = "") {
+    const sp = new URLSearchParams(querystring);
+    const page = Math.max(1, Number(sp.get("page") || 0));
+    return { page };
   }
 
   isFistPage() {

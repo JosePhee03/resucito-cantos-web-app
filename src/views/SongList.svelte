@@ -8,15 +8,10 @@
 
   const vm = new SongListViewModel(songRepository);
 
-  let page = $derived(
-    Math.max(
-      Number(new URLSearchParams(router.querystring).get("page")) || 1,
-      1,
-    ),
-  );
+  let querystring = $derived(router.querystring);
 
   $effect(() => {
-    vm.loadSongs(page);
+    vm.loadSongs(querystring);
   });
 </script>
 
