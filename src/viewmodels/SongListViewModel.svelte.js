@@ -23,10 +23,13 @@ export class SongListViewModel {
     this.loading = true;
     this.page = page;
     try {
-      if (this.total === 0) {
-        this.total = await this.#repository.getSongsCount();
-      }
-      this.songs = await this.#repository.getSongs(page, this.size);
+      const { songs, total } = await this.#repository.getSongs({
+        page,
+        size: this.size,
+      });
+
+      this.songs = songs;
+      this.total = total;
     } catch (error) {
       this.error = true;
       console.log({ error });
