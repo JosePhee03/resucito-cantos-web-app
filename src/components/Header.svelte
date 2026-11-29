@@ -1,7 +1,7 @@
 <script>
   import { link } from "svelte-spa-router";
 
-  import listAdd from "../assets/icons/list-add.svg";
+  import systemSearch from "../assets/icons/system-search.svg";
 </script>
 
 <header>
@@ -9,12 +9,12 @@
     <b>Resucitó</b>
     <span>cantos</span>
   </a>
-  <a href="/create" class="add-song" use:link>
+  <div class="search">
     <button>
-      <img src={listAdd} alt="Agregar" />
-      <span>Crear canto</span>
+      <img src={systemSearch} alt="Buscar canto" />
     </button>
-  </a>
+    <input type="search" placeholder="Buscar canto" />
+  </div>
 </header>
 
 <style>
@@ -26,7 +26,6 @@
     margin: 0 auto;
     height: 4rem;
     gap: 1rem;
-    border-bottom: 2px solid GrayText;
   }
 
   .logo {
@@ -39,25 +38,61 @@
     color: red;
   }
 
-  .add-song {
-    text-decoration: none;
-  }
-
-  .add-song > button {
+  .search {
+    height: 2rem;
     display: flex;
     align-items: center;
-    gap: 0.2rem;
+
+    background: transparent;
+  }
+
+  .search:focus-within {
+    border-color: Highlight;
+    box-shadow: 0 0 0 3px color-mix(in srgb, Highlight 20%, transparent);
+  }
+
+  .search button {
+    display: grid;
+    place-items: center;
+
+    padding: 0 0.5rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .search button img {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .search input {
+    display: none;
+    flex: 1;
+    min-width: 0;
+
+    border: 0;
+    outline: none;
+    background: transparent;
+
     color: CanvasText;
   }
 
-  .add-song > button > img {
-    width: 1.8rem;
-    height: 1.8rem;
+  .search input:focus {
+    outline: none;
+    box-shadow: none;
   }
 
   @media (min-width: 640px) {
-    header {
-      height: 4.5rem;
+    .search {
+      border: 1px solid GrayText;
+      border-radius: 0.75rem;
+
+      background: Field;
+    }
+
+    .search input {
+      display: flex;
     }
   }
 </style>
