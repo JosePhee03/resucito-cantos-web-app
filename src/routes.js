@@ -1,12 +1,9 @@
 import { wrap } from "svelte-spa-router/wrap";
 import Loading from "./views/Loading.svelte";
+import SongList from "./views/SongList.svelte";
 
 export const routes = {
-  "/": wrap({
-    asyncComponent: () => import("./views/SongList.svelte"),
-    loadingComponent: Loading,
-  }),
-
+  "/": SongList,
   "/s/:id": wrap({
     asyncComponent: () => import("./views/SongDetail.svelte"),
     loadingComponent: Loading,
