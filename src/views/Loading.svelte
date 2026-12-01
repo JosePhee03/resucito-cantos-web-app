@@ -1,3 +1,14 @@
+<script>
+  import Loader from "../components/Loader.svelte";
+</script>
+
 <section>
-  <h1>Cargando...</h1>
+  <Loader label="Cargando..." />
 </section>
+
+<style>
+  section {
+    flex: 1;
+    display: grid;
+  }
+</style>
