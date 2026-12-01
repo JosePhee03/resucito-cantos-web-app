@@ -1,72 +1,50 @@
 <script>
-  import { link, router } from "svelte-spa-router";
-  import { songRepository } from "../di/container";
-  import { SongListViewModel } from "../viewmodels";
+  import { onMount } from "svelte";
+  import { link } from "svelte-spa-router";
+  import { fade } from "svelte/transition";
 
-  import goPrevious from "../assets/icons/go-previous.svg";
-  import goNext from "../assets/icons/go-next.svg";
+  import Loader from "../components/Loader.svelte";
 
-  const vm = new SongListViewModel(songRepository);
+  import { songListViewModel as vm } from "../di/container";
 
-  let querystring = $derived(router.querystring);
+  /** @type {HTMLDivElement}*/
+  let target;
 
-  $effect(() => {
-    vm.loadSongs(querystring);
+  onMount(() => {
+    vm.loadSongs();
+
+    vm.observer.observe(target);
+
+    return () => vm.observer.disconnect();
   });
 </script>
 
-<section>
-  {#each vm.songs as song}
+<section in:fade={{ duration: 200 }}>
+  {#each vm.songs as song (song.id)}
     <article>
       <a href={`/s/${song.id}`} use:link>{song.page}. {song.title}</a>
       <p>{song.subtitle}</p>
     </article>
   {/each}
 
-  <footer>
-    <nav class="pagination">
-      <a
-        href={`/?page=${vm.page - 1}`}
-        aria-disabled={vm.isFistPage()}
-        class:disabled={vm.isFistPage()}
-        use:link
-        onclick={(event) => {
-          if (vm.isFistPage()) event.preventDefault();
-        }}
-      >
-        <img src={goPrevious} alt="Página anterior" />
-      </a>
-      <span>{vm.page} / {vm.lastPage()}</span>
-      <a
-        href={`/?page=${vm.page + 1}`}
-        aria-disabled={vm.isLastPage()}
-        class:disabled={vm.isLastPage()}
-        use:link
-        onclick={(event) => {
-          if (vm.isLastPage()) event.preventDefault();
-        }}
-      >
-        <img src={goNext} alt="Siguiente página" width="48" height="48" />
-      </a>
-    </nav>
+  <div bind:this={target}></div>
 
-    <span>{vm.total} cantos</span>
-  </footer>
+  {#if vm.loading}
+    <Loader />
+  {/if}
 </section>
+<footer>
+  <span>{vm.songs.length} / {vm.total} cantos</span>
+</footer>
 
 <style>
   section {
-    padding: 1rem 0;
+    flex: 1;
   }
 
   article > a {
     font-size: 1.2rem;
     font-weight: bold;
-  }
-
-  a.disabled {
-    opacity: 0.4;
-    pointer-events: none;
   }
 
   footer {
@@ -75,37 +53,10 @@
     align-items: center;
   }
 
-  .pagination {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .pagination span {
-    text-align: center;
-  }
-
-  .pagination img {
-    height: 3rem;
-    width: 3rem;
-  }
-
   @media (min-width: 640px) {
     footer {
       flex-direction: row-reverse;
       justify-content: space-between;
-    }
-
-    .pagination {
-      width: auto;
-      justify-content: stretch;
-    }
-
-    .pagination img {
-      height: 2rem;
-      width: 2rem;
     }
   }
 </style>

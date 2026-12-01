@@ -75,4 +75,19 @@ export class SongListViewModel {
   isLastPage() {
     return this.page === this.lastPage();
   }
+
+  get observer() {
+    return new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          this.loadNextPage();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "64px",
+        threshold: 0,
+      },
+    );
+  }
 }
