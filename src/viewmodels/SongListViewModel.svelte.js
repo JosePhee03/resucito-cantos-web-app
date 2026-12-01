@@ -1,6 +1,8 @@
 export class SongListViewModel {
   /** @type {SongRepository} */
   #repository;
+  /** @type {LocationService} */
+  #location;
   /** @type {Song[]} */
   songs = $state([]);
   loading = $state(true);
@@ -12,23 +14,45 @@ export class SongListViewModel {
 
   /**
    * @param {SongRepository} repository
+   * @param {LocationService} location
    */
-  constructor(repository) {
+  constructor(repository, location) {
     this.#repository = repository;
+    this.#location = location;
   }
 
-  async loadSongs(querystring = "") {
-    const { page } = this.#parseQueries(querystring);
-
+  async loadSongs() {
+    if (this.songs.length !== 0) return;
     this.loading = true;
-    this.page = page;
+    this.page = 1;
     try {
       const { songs, total } = await this.#repository.getSongs({
-        page,
+        page: this.page,
         size: this.size,
       });
 
       this.songs = songs;
+      this.total = total;
+    } catch (error) {
+      this.error = true;
+      console.log({ error });
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  async loadNextPage() {
+    if (this.loading || this.isLastPage()) return;
+
+    this.loading = true;
+    this.page = this.page + 1;
+    try {
+      const { songs, total } = await this.#repository.getSongs({
+        page: this.page,
+        size: this.size,
+      });
+
+      this.songs = [...this.songs, ...songs];
       this.total = total;
     } catch (error) {
       this.error = true;
@@ -46,10 +70,6 @@ export class SongListViewModel {
 
   lastPage() {
     return Math.ceil(this.total / this.size);
-  }
-
-  isFistPage() {
-    return this.page <= 1;
   }
 
   isLastPage() {
