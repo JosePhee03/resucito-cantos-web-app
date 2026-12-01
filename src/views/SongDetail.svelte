@@ -10,6 +10,7 @@
   const { params = {} } = $props();
 
   onMount(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     vm.loadSong(params.id);
   });
 </script>
