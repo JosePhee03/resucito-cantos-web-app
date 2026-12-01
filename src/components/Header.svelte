@@ -2,30 +2,65 @@
   import { link } from "svelte-spa-router";
 
   import systemSearch from "../assets/icons/system-search.svg";
+
+  let lastScrollY = 0;
+  let hidden = $state(false);
+
+  const isMobileOrTablet = window.matchMedia("(max-width: 1024px)");
+
+  function handleScroll() {
+    if (!isMobileOrTablet.matches) return;
+    const currentScrollY = window.scrollY;
+    const difference = currentScrollY - lastScrollY;
+
+    if (currentScrollY < 50) {
+      hidden = false;
+    } else if (Math.abs(difference) > 5) {
+      hidden = difference > 0;
+    }
+
+    lastScrollY = currentScrollY;
+  }
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
 </script>
 
-<header>
-  <a href="/" class="logo" use:link>
+<svelte:window onscroll={handleScroll} />
+
+<header class:hidden>
+  <a href="/" class="logo" use:link onclick={scrollToTop}>
     <b>Resucitó</b>
     <span>cantos</span>
   </a>
-  <div class="search">
-    <button>
-      <img src={systemSearch} alt="Buscar canto" />
-    </button>
-    <input type="search" placeholder="Buscar canto" />
-  </div>
+  <a href="/search" class="search" use:link>
+    <span>Buscar canto</span>
+    <img src={systemSearch} alt="Buscar canto" />
+  </a>
 </header>
 
 <style>
   header {
     display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: transform 250ms ease;
     justify-content: space-between;
     align-items: center;
     width: min(94%, 50rem);
     margin: 0 auto;
     height: 4rem;
     gap: 1rem;
+    background-color: Canvas;
+  }
+
+  header.hidden {
+    transform: translateY(-100%);
   }
 
   .logo {
@@ -39,59 +74,29 @@
   }
 
   .search {
-    height: 2rem;
     display: flex;
     align-items: center;
-
-    background: transparent;
-  }
-
-  .search:focus-within {
-    border-color: Highlight;
-    box-shadow: 0 0 0 3px color-mix(in srgb, Highlight 20%, transparent);
-  }
-
-  .search button {
-    display: grid;
-    place-items: center;
-
+    gap: 0.5rem;
+    text-decoration: none;
+    color: GrayText;
     padding: 0 0.5rem;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
   }
 
-  .search button img {
+  .search span {
+    display: none;
+  }
+
+  .search img {
     width: 1.25rem;
     height: 1.25rem;
   }
 
-  .search input {
-    display: none;
-    flex: 1;
-    min-width: 0;
-
-    border: 0;
-    outline: none;
-    background: transparent;
-
-    color: CanvasText;
-  }
-
-  .search input:focus {
-    outline: none;
-    box-shadow: none;
-  }
-
   @media (min-width: 640px) {
     .search {
-      border: 1px solid GrayText;
-      border-radius: 0.75rem;
-
-      background: Field;
+      background-color: Field;
     }
 
-    .search input {
+    .search span {
       display: flex;
     }
   }
