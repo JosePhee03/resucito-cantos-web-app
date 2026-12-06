@@ -1,14 +1,34 @@
 export class SongDetailViewModel {
   /** @type {SongRepository} */
   #repository;
+  /** @type {LocationService} */
+  #location;
   /** @type {Song | null} */
   song = $state(null);
   loading = $state(true);
-  error = $state(false);
+  error = false;
+  /** @type {string | null} */
+  previousId = null;
+  /** @type {string | null} */
+  nextId = null;
 
-  /** @param {SongRepository} repository */
-  constructor(repository) {
+  /**
+   * @param {SongRepository} repository
+   * @param {LocationService} location
+   */
+  constructor(repository, location) {
     this.#repository = repository;
+    this.#location = location;
+  }
+
+  init() {
+    this.#location.subscribe("/s/:id", ({ params }) => {
+      this.loadSong(params?.id ?? "");
+    });
+  }
+
+  destroy() {
+    this.#location.unsubscribe();
   }
 
   /** @param {string} id */
@@ -16,7 +36,12 @@ export class SongDetailViewModel {
     this.loading = true;
     this.error = false;
     try {
-      this.song = await this.#repository.getSongById(id);
+      const song = await this.#repository.getSongById(id);
+      const { previousId, nextId } =
+        await this.#repository.getSongNavigation(id);
+      this.song = song;
+      this.previewId = previousId;
+      this.nextId = nextId;
     } catch (error) {
       this.error = true;
     } finally {
