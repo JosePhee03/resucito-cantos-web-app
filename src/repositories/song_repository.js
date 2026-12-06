@@ -15,7 +15,7 @@ export default class SongRepository {
   async getSongs({
     page = 1,
     size = 20,
-    stage = "Precatecumenado",
+    stage = "",
     orderBy = "title",
     direction = "ASC",
   }) {
@@ -78,5 +78,35 @@ export default class SongRepository {
     }
 
     return new Song(row);
+  }
+
+  /**
+   * @param {string} id
+   */
+  async getSongNavigation(id) {
+    const [row] = this.#db.query(
+      `SELECT
+      (
+        SELECT id
+        FROM songs
+        WHERE page < (SELECT page FROM songs WHERE id = ?)
+        ORDER BY page DESC
+        LIMIT 1
+      ) AS previous_id,
+
+      (
+        SELECT id
+        FROM songs
+        WHERE page > (SELECT page FROM songs WHERE id = ?)
+        ORDER BY page ASC
+        LIMIT 1
+      ) AS next_id`,
+      [id, id],
+    );
+
+    return {
+      previousId: row?.previous_id ?? null,
+      nextId: row?.next_id ?? null,
+    };
   }
 }
