@@ -1,37 +1,75 @@
 /**
  * @callback LocationCallback
- * @param {string} querystring
+ * @param {{
+ *   params: Record<string, string> | null,
+ *   querystring: string
+ * }} location
  * @returns {void}
  */
 
-export default class LocationService {
-  /** @type {LocationCallback | null} */
+export class LocationService {
+  /** @type {() => void | null} */
   #listener = null;
 
-  #handleHashChange = () => {
-    this.#listener?.(this.querystring);
-  };
+  getLocation(pattern = "") {
+    return {
+      params: this.matchRoute(pattern),
+      querystring: this.querystring,
+    };
+  }
+
+  get pathname() {
+    return window.location.hash.split("?")[0].slice(1);
+  }
 
   get querystring() {
     return window.location.hash.split("?")[1] ?? "";
   }
 
   /**
+   * @param {string} pattern
+   * @returns {Record<string, string> | null}
+   */
+  matchRoute(pattern) {
+    const keys = [];
+
+    const regex = new RegExp(
+      "^" +
+        pattern.replace(/:([^/]+)/g, (_, key) => {
+          keys.push(key);
+          return "([^/]+)";
+        }) +
+        "$",
+    );
+
+    const match = this.pathname.match(regex);
+
+    if (!match) return null;
+
+    return Object.fromEntries(
+      keys.map((key, index) => [key, match[index + 1]]),
+    );
+  }
+
+  /**
+   * @param {string} pattern
    * @param {LocationCallback} callback
    * @returns {() => void}
    */
-  subscribe(callback) {
-    this.#listener = callback;
+  subscribe(pattern, callback) {
+    this.#listener = () => {
+      callback(this.getLocation(pattern));
+    };
 
-    window.addEventListener("hashchange", this.#handleHashChange);
+    window.addEventListener("hashchange", this.#listener);
 
-    callback(this.querystring);
+    this.#listener();
 
     return () => this.unsubscribe();
   }
 
   unsubscribe() {
-    window.removeEventListener("hashchange", this.#handleHashChange);
+    window.removeEventListener("hashchange", this.#listener);
     this.#listener = null;
   }
 }
