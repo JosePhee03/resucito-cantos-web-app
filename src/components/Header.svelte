@@ -33,14 +33,14 @@
 <svelte:window onscroll={handleScroll} />
 
 <header class:hidden>
-  <a href="/" class="logo" use:link onclick={scrollToTop}>
+  <a href="/#" class="logo" onclick={scrollToTop}>
     <b>Resucitó</b>
     <span>cantos</span>
   </a>
-  <a href="/search" class="search" use:link>
+  <button class="search">
     <span>Buscar canto</span>
     <img src={systemSearch} alt="Buscar canto" />
-  </a>
+  </button>
 </header>
 
 <style>
