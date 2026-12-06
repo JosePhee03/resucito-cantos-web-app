@@ -32,8 +32,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest,sqlite}"],
+        globPatterns: [
+          "**/*.{js,css,html,ico,png,svg,webmanifest,sqlite,wasm}",
+        ],
       },
+      globIgnores: ["**/sqlite3-*.js"],
     }),
   ],
   optimizeDeps: {
