@@ -11,7 +11,7 @@
   let target;
 
   onMount(() => {
-    vm.loadSongs();
+    vm.init();
 
     vm.observer.observe(target);
 
@@ -20,6 +20,9 @@
 </script>
 
 <section in:fade={{ duration: 200 }}>
+  <h1>Todos los cantos</h1>
+
+  <span class="total">{vm.total} cantos</span>
   {#each vm.songs as song (song.id)}
     <article>
       <a href={`/s/${song.id}`} use:link>{song.page}. {song.title}</a>
@@ -33,30 +36,22 @@
     <Loader />
   {/if}
 </section>
-<footer>
-  <span>{vm.songs.length} / {vm.total} cantos</span>
-</footer>
 
 <style>
+  .total {
+    padding: 0.5rem 0;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+  }
+
   section {
-    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   article > a {
-    font-size: 1.2rem;
+    font-size: large;
     font-weight: bold;
-  }
-
-  footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  @media (min-width: 640px) {
-    footer {
-      flex-direction: row-reverse;
-      justify-content: space-between;
-    }
   }
 </style>

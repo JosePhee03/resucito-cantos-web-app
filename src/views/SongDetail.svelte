@@ -45,11 +45,17 @@
         {/if}
       </div>
     </nav>
-    <span class="page">Pág. {vm.song.page}</span>
-    <h4>{vm.song.title}</h4>
-    <span class="subtitle">{vm.song.subtitle}</span>
-    <span class="capo">Cejilla {vm.song.capo}° traste</span>
-    <pre>{vm.song.content}</pre>
+    <article>
+      <div>
+        <span class="page">Pág. {vm.song.page}</span>
+        <h2 class="title">{vm.song.title}</h2>
+        <span class="subtitle">{vm.song.subtitle}</span>
+      </div>
+      <span class="capo">
+        Cejilla <input type="number" class="accent" value={vm.song.capo} /> ° traste
+      </span>
+      <pre>{vm.song.content}</pre>
+    </article>
   </section>
 {:else}
   <section>
@@ -59,14 +65,40 @@
 
 <style>
   .main {
+    width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 1rem;
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   nav {
+    height: 3rem;
     display: flex;
     justify-content: space-between;
-    padding: 0.25rem 0;
+    align-items: center;
+    border-bottom: var(--fineline);
+  }
+
+  .title {
+    text-transform: uppercase;
+  }
+
+  .page {
+    opacity: 0.8;
+  }
+
+  .capo .accent {
+    color: var(--red);
+    font-weight: bold;
+    field-sizing: content;
+    min-width: 2ch;
+    max-width: 100%;
   }
 
   .subtitle {

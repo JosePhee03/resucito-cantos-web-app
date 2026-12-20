@@ -4,6 +4,7 @@
 
 <style>
   footer {
+    grid-area: footer;
     display: flex;
     justify-content: center;
     padding: 0.5rem 0;
