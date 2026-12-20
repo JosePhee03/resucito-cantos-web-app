@@ -7,9 +7,30 @@ export default class SongRepository {
   #columns = ["title", "page"];
   #directions = ["DESC", "ASC"];
 
+  /** @type {string[]} */
+  #stages = [];
+  /** @type {string[]} */
+  #categories = [];
+
   /** @param {Database} database */
   constructor(database) {
     this.#db = database;
+  }
+
+  async getStages() {
+    if (this.#stages.length === 0) {
+      const stages = this.#db.query("SELECT name FROM stages");
+      this.#stages = stages;
+    }
+    return this.#stages;
+  }
+
+  async getCategories() {
+    if (this.#categories.length === 0) {
+      const categories = this.#db.query("SELECT name FROM categories");
+      this.#stages = categories;
+    }
+    return this.#categories;
   }
 
   async getSongs({
