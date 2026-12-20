@@ -1,4 +1,4 @@
-export default class Song {
+export class Song {
   constructor({ id, page, title, subtitle, stage, capo, content }) {
     this.id = this.#toString(id);
     this.page = this.#toNumber(page);

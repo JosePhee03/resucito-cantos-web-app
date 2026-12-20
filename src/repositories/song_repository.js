@@ -1,6 +1,6 @@
-import Song from "../models/song";
+import { Song } from "../models";
 
-export default class SongRepository {
+export class SongRepository {
   /** @type {Database}*/
   #db;
 

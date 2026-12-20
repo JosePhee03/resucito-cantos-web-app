@@ -1,6 +1,6 @@
 import sqlite3InitModule from "@sqlite.org/sqlite-wasm";
 
-export default class DatabaseConnection {
+export class DatabaseConnection {
   /** @type {DatabaseConnection | undefined} */
   static #instance;
 

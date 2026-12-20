@@ -1,6 +1,6 @@
-import DatabaseConnection from "../database/connection";
-import SongRepository from "../repositories/song_repository.js";
-import LocationService from "../services/location_service";
+import { DatabaseConnection } from "../database";
+import { SongRepository } from "../repositories";
+import { LocationService } from "../services";
 import { AppViewModel, SongListViewModel } from "../viewmodels";
 
 const database = new DatabaseConnection();
