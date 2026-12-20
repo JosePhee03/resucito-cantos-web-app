@@ -7,22 +7,19 @@
 
 :root {
   --bg-primary: Canvas;
-  --bg-secondary: color-mix(in srgb, Canvas 94%, CanvasText);
+  --bg-secondary: color-mix(in srgb, CanvasText 2%, Canvas);
+  --red: light-dark(color-mix(in srgb, red 85%, Canvas),
+
+      color-mix(in srgb, red, CanvasText));
 
   --ff-sans: "Libre Frankin", ui-sans-serif, sans-serif;
   --ff-serif: ui-serif, serif;
   --ff-mono: ui-monospace, monospace;
   --ff: var(--ff-sans);
   --lh: calc(1em + 0.5rem);
-  --h1: 2.5em;
-  --h2: 1.875em;
-  --h3: 1.5em;
-  --h4: 1.25em;
-  --h5: 1.125em;
-  --h6: 1em;
   --fineline: 1px solid oklch(from ButtonBorder l c h / .2);
-  --h-input: 2.5rem;
-  --r-input: 0.25rem;
+  --h-input: 2rem;
+  --r-input: 0.175rem;
   --bg-code: oklch(from CanvasText l c h / .05);
   --t-input: FieldText;
   --bg-input: Field;
@@ -44,8 +41,6 @@ html {
 }
 
 body {
-  display: flex;
-  flex-direction: column;
   min-height: 100dvh;
   margin: 0;
   font-family: var(--ff);
@@ -54,6 +49,30 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   line-height: var(--lh);
+
+  display: grid;
+  grid-template-columns:
+    minmax(1rem, 1fr) minmax(0, min(94%, 50rem)) minmax(1rem, 1fr);
+
+  grid-template-rows: auto 1fr auto;
+
+  grid-template-areas:
+    ". header ."
+    ". main ."
+    ". footer .";
+}
+
+a,
+.link {
+  color: LinkText;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+a:hover,
+.link:hover {
+  text-decoration: underline;
 }
 
 img,
@@ -99,12 +118,6 @@ summary {
 
 /* Typography */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 p,
 ol,
 ul,
@@ -119,28 +132,17 @@ blockquote {
   line-height: var(--lh);
 }
 
-h1 {
-  font-size: var(--h1);
-}
-
-h2 {
-  font-size: var(--h2);
-}
-
-h3 {
-  font-size: var(--h3);
-}
-
-h4 {
-  font-size: var(--h4);
-}
-
-h5 {
-  font-size: var(--h5);
-}
-
+h1,
+h2,
+h3,
+h4,
+h5,
 h6 {
-  font-size: var(--h6);
+  margin: 0;
+  font-size: large;
+  font-weight: bold;
+  line-height: var(--lh);
+
 }
 
 ol ol {
@@ -265,7 +267,7 @@ button,
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  padding: 0.5em;
+  padding: 0 0.5rem;
   border: var(--fineline);
   border-radius: var(--r-input);
   font-family: var(--ff-sans);
