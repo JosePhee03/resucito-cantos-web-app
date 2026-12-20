@@ -1,16 +1,21 @@
 <script>
   import Router from "svelte-spa-router";
 
+  import { routes } from "./routes";
+
   import Header from "./components/Header.svelte";
   import Footer from "./components/Footer.svelte";
   import Loader from "./components/Loader.svelte";
+  import Sidebar from "./components/Sidebar.svelte";
 
   import { appViewModel as vm } from "./di/container";
-  import { routes } from "./routes";
+
+  let menuOpen = $state(false);
 </script>
 
-<Header />
+<Header bind:menuOpen />
 
+<Sidebar bind:menuOpen />
 <main>
   {#if vm.isReady}
     <Router {routes} />
@@ -30,12 +35,9 @@
 
 <style>
   main {
-    width: min(94%, 50rem);
-    height: 100%;
+    grid-area: main;
     display: flex;
-    flex: 1;
-    flex-direction: column;
-    margin: 0 auto;
+    gap: 1rem;
   }
 
   .loading {
