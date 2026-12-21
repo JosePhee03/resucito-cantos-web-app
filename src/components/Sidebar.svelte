@@ -1,5 +1,5 @@
 <script>
-  let { menuOpen = $bindable(false) } = $props();
+  let { menuOpen = $bindable(false), stages = [], categories = [] } = $props();
 
   /** @type {HTMLDialogElement}*/
   let dialogElement;
@@ -25,12 +25,30 @@
   onclose={handleClose}
 >
   <nav aria-label="Secciones">
-    <ul>
-      <li><a href="/" onclick={handleClose}>Inicio</a></li>
-      <li><a href="/cantos" onclick={handleClose}>Cantos</a></li>
-      <li><a href="/categorias" onclick={handleClose}>Categorías</a></li>
-      <li><a href="/ajustes" onclick={handleClose}>Ajustes</a></li>
-    </ul>
+    <section>
+      <h2>Indice</h2>
+      <ul>
+        <li><a href="/">Todos los Cantos</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Etapa del Camino</h2>
+      <ul>
+        {#each stages as stage}
+          <li><a href={`/stages/${stage.name}`}>{stage.name}</a></li>
+        {/each}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Categorias</h2>
+      <ul>
+        {#each categories as category}
+          <li><a href={`/stages/${category.name}`}>{category.name}</a></li>
+        {/each}
+      </ul>
+    </section>
   </nav>
 </dialog>
 
