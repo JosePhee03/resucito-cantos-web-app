@@ -1,4 +1,18 @@
-/** @typedef {import("./models/song").default} Song */
-/** @typedef {import("./database/connection").default} Database */
-/** @typedef {import("./repositories/song_repository").default} SongRepository */
-/** @typedef {import("./services/location_service").default} LocationService */
+/** @typedef {import("./models/song").Song} Song */
+/** @typedef {import("./database/connection").DatabaseConnection} Database */
+/** @typedef {import("./repositories/song_repository").SongRepository} SongRepository */
+/** @typedef {import("./services/location_service").LocationService} LocationService */
+
+/**
+ * @typedef {Object} Category
+ * @property {number} id
+ * @property {string} name
+ * @property {string} slug
+ */
+
+/**
+ * @typedef {Object} Stage
+ * @property {number} id
+ * @property {string} name
+ * @property {string} slug
+ */
