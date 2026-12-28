@@ -15,7 +15,8 @@
 
 <Header bind:menuOpen />
 
-<Sidebar bind:menuOpen />
+<Sidebar bind:menuOpen categories={vm.categories} stages={vm.stages} />
+
 <main>
   {#if vm.isReady}
     <Router {routes} />
@@ -23,7 +24,7 @@
     <section class="loading">
       <Loader label="Preparando biblioteca de cantos..." />
     </section>
-  {:else if vm.isError}
+  {:else}
     <section class="error">
       <h4>No se pudo iniciar la aplicación</h4>
       <p>{vm.error}</p>
