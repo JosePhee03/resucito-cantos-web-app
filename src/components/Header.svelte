@@ -45,8 +45,8 @@
   <button aria-label="Abrir menu" onclick={toggleMenu}>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -57,14 +57,14 @@
       <path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" />
     </svg>
   </button>
-  <a href="/#" class="logo" onclick={scrollToTop}>
+  <a href="/" class="logo" onclick={scrollToTop} use:link>
     <b>Resucitó</b>
     <span>cantos</span>
   </a>
   <div class="actions">
     <button class="search">
       <span>Buscar canto</span>
-      <img src={systemSearch} alt="Buscar canto" />
+      <img src={systemSearch} alt="Buscar canto" width="24" height="24" />
     </button>
   </div>
 </header>
@@ -99,8 +99,8 @@
   }
 
   .actions {
-    width: 100%;
     display: flex;
+    flex: 1;
     flex-direction: row-reverse;
   }
 
@@ -115,11 +115,6 @@
 
   .search span {
     display: none;
-  }
-
-  .search img {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   @media (min-width: 640px) {
