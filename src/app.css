@@ -219,7 +219,7 @@ textarea {
   min-height: var(--h-input);
   border: var(--fineline);
   border-radius: var(--r-input);
-  padding: 0.5em;
+  padding: 0 0.5em;
   font-family: inherit;
   font-size: inherit;
   text-align: start;
