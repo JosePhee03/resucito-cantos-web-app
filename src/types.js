@@ -8,6 +8,7 @@
  * @property {number} id
  * @property {string} name
  * @property {string} slug
+ * @property {number} total
  */
 
 /**
@@ -15,4 +16,5 @@
  * @property {number} id
  * @property {string} name
  * @property {string} slug
+ * @property {number} total
  */
