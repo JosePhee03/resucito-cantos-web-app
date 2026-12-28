@@ -4,6 +4,8 @@ import SongList from "./views/SongList.svelte";
 
 export const routes = {
   "/": SongList,
+  "/stages/:slug": SongList,
+  "/categories/:slug": SongList,
   "/s/:id": wrap({
     asyncComponent: () => import("./views/SongDetail.svelte"),
     loadingComponent: Loading,
