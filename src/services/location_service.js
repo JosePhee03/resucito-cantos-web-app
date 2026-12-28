@@ -2,7 +2,9 @@
  * @callback LocationCallback
  * @param {{
  *   params: Record<string, string> | null,
- *   querystring: string
+ *   querystring: string,
+ *   pathname: string,
+ *   hashpath: string
  * }} location
  * @returns {void}
  */
@@ -15,6 +17,8 @@ export class LocationService {
     return {
       params: this.matchRoute(pattern),
       querystring: this.querystring,
+      pathname: this.pathname,
+      hashpath: this.hashpath,
     };
   }
 
@@ -24,6 +28,10 @@ export class LocationService {
 
   get querystring() {
     return window.location.hash.split("?")[1] ?? "";
+  }
+
+  get hashpath() {
+    return window.location.hash;
   }
 
   /**
