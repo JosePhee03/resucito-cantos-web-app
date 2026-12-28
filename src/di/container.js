@@ -12,7 +12,7 @@ export const songRepository = new SongRepository(database);
 const locationService = new LocationService();
 
 // Viewmodels
-export const appViewModel = new AppViewModel(database);
+export const appViewModel = new AppViewModel(database, songRepository);
 export const songListViewModel = new SongListViewModel(
   songRepository,
   locationService,
